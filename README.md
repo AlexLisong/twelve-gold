@@ -4,6 +4,8 @@ The twelve gold cloths of the zodiac, each in its object form, sculpted in JavaS
 
 There are no mesh files, no textures and no Blender. Each statue is a set of formulas in three.js. Each one has a 24-second film that is cut on the beat of an original score.
 
+**Live gallery: https://alexlisong.github.io/twelve-gold/** (click a statue, then drag to turn it)
+
 ![The twelve statues](out/twelve.jpg)
 
 | Sign | Object form | File |
@@ -77,6 +79,10 @@ Each sign file builds into `fig` and exports `meta`:
 - `animate(t, { spread, pulse, beat })`: an optional small motion on the beat.
 
 To check a sculpt from 8 sides: `python3 tools/capture.py turn leo shots/leo-turn.jpg`.
+
+## Licence
+
+The code is under the MIT licence (see `LICENSE`). The licence covers the code only. The characters, names and armour designs are not mine to license.
 
 ## Credits
 
