@@ -29,6 +29,11 @@ function leg(hip, knee, ankle, foot, s, k = 1, kind = 'hoof') {
   lathe(F, GOLD, knee, ankle, [[0, 0.34 * k], [0.1, 0.46 * k], [0.35, 0.38 * k], [0.75, 0.28 * k], [0.92, 0.31 * k], [1, 0.27 * k]], [1, 1], 32); ring(F, PALE, knee, ankle, 0.11, 0.47 * k, 0.045); ring(F, PALE, knee, ankle, 0.9, 0.32 * k, 0.04);
   const ka = v3(ankle).clone().sub(v3(knee)), f2 = ka.clone().cross(ZA).normalize(), sh = group(F, v3(knee).clone().addScaledVector(ka, 0.14).addScaledVector(f2, -0.3 * k).toArray()); sh.quaternion.setFromUnitVectors(UP, ka.clone().normalize());
   feather(sh, PALE, ka.length() * 0.72, 0.2 * k, [0, 0, 0], [0, s > 0 ? Math.PI / 2 : -Math.PI / 2, 0], { bend: 0.02, cup: 0.6, blunt: 0.4 });
+  // engraved relief: a long S down the front of the thigh and of the greave, a rim round the knee cop, a double cuff above the hoof
+  { const fr = (o, v, t, d, z) => v3(o).clone().addScaledVector(v, t).addScaledVector(v.clone().cross(ZA).normalize(), -d).add(new THREE.Vector3(0, 0, z)).toArray();
+    taper(F, PALE, [fr(hip, hk, 0.3, 0.74 * k, -0.2 * k), fr(hip, hk, 0.48, 0.66 * k, 0.2 * k), fr(hip, hk, 0.66, 0.56 * k, -0.14 * k), fr(hip, hk, 0.84, 0.46 * k, 0.1 * k)], (u) => 0.022 * k + 0.02 * k * Math.sin(Math.PI * u), { seg: 20, rad: 6 });
+    taper(F, PALE, [fr(knee, ka, 0.2, 0.44 * k, 0.13 * k), fr(knee, ka, 0.4, 0.38 * k, -0.13 * k), fr(knee, ka, 0.6, 0.32 * k, 0.1 * k), fr(knee, ka, 0.8, 0.3 * k, -0.06 * k)], (u) => 0.02 * k + 0.018 * k * Math.sin(Math.PI * u), { seg: 20, rad: 6 });
+    ring(F, PALE, knee, ankle, 0.8, 0.3 * k, 0.03); ring(F, PALE, hip, knee, 0.16, 0.71 * k, 0.03).scale.set(1.2, 0.86, 1); }
   ball(F, DEEP, 0.27 * k, ankle);
   if (kind === 'hoof') { lathe(F, DEEP, ankle, foot, [[0, 0.25 * k], [0.3, 0.31 * k], [0.5, 0.28 * k], [0.58, 0.4 * k], [1, 0.52 * k]], [1, 1], 28); ring(F, PALE, ankle, foot, 0.56, 0.41 * k, 0.045); feather(F, GOLD, 0.7 * k, 0.16 * k, [ankle[0] - 0.2 * k, ankle[1] + 0.05, ankle[2]], [0, s > 0 ? -Math.PI / 2 : Math.PI / 2, 0.9], { bend: 0.3, blunt: 0.45 }); }
   else { lathe(F, GOLD, ankle, foot, [[0, 0.26 * k], [0.6, 0.3 * k], [1, 0.36 * k]]); const p = group(F, foot); blob(p, GOLD, [0.3 * k, 0.06, 0], [0.7 * k, 0.32 * k, 0.56 * k]); shell(p, DEEP, 0.56 * k, [0.12 * k, 0.03, 0], [0, Math.PI / 2, 0], { phi: 2.4, theta: 1.2, scale: [1.05, 0.75, 1.1] });
@@ -71,11 +76,17 @@ const jaw = group(head, [0.25, -0.5, 0], [0, 0, -0.36]);
 lathe(jaw, GOLD, [0, 0, 0], [1.25, 0, 0], [[0, 0.5], [0.5, 0.44], [0.9, 0.36], [1, 0.2]], [0.36, 0.9]); blob(jaw, DEEP, [0.55, 0.12, 0], [0.55, 0.06, 0.26]);
 for (const s of [-1, 1]) { taper(jaw, PALE, [[1.02, 0.08, s * 0.25], [1.06, 0.3, s * 0.26], [1.02, 0.52, s * 0.25]], (u) => 0.09 * (1 - u) + 0.012, { seg: 8, rad: 8, caps: false }); for (let j = 0; j < 3; j++) ball(jaw, PALE, 0.06, [0.5 + j * 0.16, 0.14, s * 0.3]); }
 feather(jaw, GOLD, 0.8, 0.22, [0.75, -0.14, 0], [0, 0, Math.PI + 0.5], { bend: 0.1, ridge: false });
-// the mane: three rings of broad flame locks that sweep back, and a crest of curled locks over the brow
-const mane = [0, 1, 2].map((j) => { const g = group(F, [3.5 - j * 0.6, 5.15 - j * 0.42, 0], [0, 0, 0.5]), n = 9 + j * 2;
-  for (let i = 0; i < n; i++) { const th = ((i + (j % 2) * 0.5) / n) * 6.283, low = Math.cos(th) < -0.4; radial(g, (i + j) % 3 === 0 ? PALE : j % 2 ? DEEP : GOLD, [0, 0, 0], th, 0.95 + j * 0.2, 0.5 + j * 0.22, (1.5 + j * 0.42) * (low ? 1.15 : 1), 0.52 + j * 0.05, { bend: -0.22, cup: 0.35, blunt: 0.42 }); }
+// the mane: three rings of rounded flame locks that sweep back and curl up at the tip, and a crest of locks over the brow
+/** One flame lock: a fat teardrop tube that leaves the neck at angle th, sweeps back, and flicks up at its tip, with a pale ridge along its crown. */
+function lock(parent, c, th, r0, sweep, L, w, m) {
+  const g = group(parent, c, [th, 0, 0]), dx = -Math.sin(sweep), dy = Math.cos(sweep), P = [[0, r0 - 0.15, 0], [dx * L * 0.3, r0 + dy * L * 0.3 + 0.16 * L, 0], [dx * L * 0.7, r0 + dy * L * 0.7 + 0.1 * L, 0], [dx * L * 0.98 - 0.02 * L, r0 + dy * L * 0.98 + 0.2 * L, 0], [dx * L * 1.02 + 0.08 * L, r0 + dy * L * 1.02 + 0.42 * L, 0]];
+  taper(g, m, P, (u) => w * Math.pow(Math.sin(Math.PI * Math.min(1, 0.1 + u * 0.95)), 0.6) * (1 - 0.45 * u) + 0.012, { seg: 30, rad: 12, caps: false });
+  taper(g, m === PALE ? GOLD : PALE, P.slice(0, 4).map(([x, y, z]) => [x, y + w * 0.82, z]), (u) => 0.03 + 0.03 * Math.sin(Math.PI * u), { seg: 16, rad: 6, caps: false }); return g;
+}
+const mane = [0, 1, 2].map((j) => { const g = group(F, [3.5 - j * 0.6, 5.15 - j * 0.42, 0], [0, 0, 0.5]), n = 8 + j * 2;
+  for (let i = 0; i < n; i++) { const th = ((i + (j % 2) * 0.5) / n) * 6.283, low = Math.cos(th) < -0.4; lock(g, [0, 0, 0], th, 0.9 + j * 0.2, 0.55 + j * 0.2, (1.45 + j * 0.4) * (low ? 1.12 : 1), 0.34 + j * 0.03, (i + j) % 3 === 0 ? PALE : j % 2 ? DEEP : GOLD); }
   return g; });
-for (let k = -2; k <= 2; k++) radial(F, k % 2 ? GOLD : PALE, [3.85, 5.25, 0], k * 0.27, 1.0, 0.95, 1.45 - Math.abs(k) * 0.2, 0.36, { bend: -0.2, cup: 0.4, blunt: 0.42 });
+for (let k = -2; k <= 2; k++) lock(F, [3.85, 5.25, 0], k * 0.3, 1.0, 0.95, 1.35 - Math.abs(k) * 0.18, 0.24, k % 2 ? GOLD : PALE);
 
 export const meta = {
   en: 'LEO', zh: '狮子座黄金圣衣', jp: '獅子座の黄金聖衣 · レオ', C: [0, 5.6, 0], R: 35, base: [0, 12.2, 7],

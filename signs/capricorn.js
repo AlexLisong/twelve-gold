@@ -29,6 +29,11 @@ function leg(hip, knee, ankle, foot, s, k = 1, kind = 'hoof') {
   lathe(F, GOLD, knee, ankle, [[0, 0.34 * k], [0.1, 0.46 * k], [0.35, 0.38 * k], [0.75, 0.28 * k], [0.92, 0.31 * k], [1, 0.27 * k]], [1, 1], 32); ring(F, PALE, knee, ankle, 0.11, 0.47 * k, 0.045); ring(F, PALE, knee, ankle, 0.9, 0.32 * k, 0.04);
   const ka = v3(ankle).clone().sub(v3(knee)), f2 = ka.clone().cross(ZA).normalize(), sh = group(F, v3(knee).clone().addScaledVector(ka, 0.14).addScaledVector(f2, -0.3 * k).toArray()); sh.quaternion.setFromUnitVectors(UP, ka.clone().normalize());
   feather(sh, PALE, ka.length() * 0.72, 0.2 * k, [0, 0, 0], [0, s > 0 ? Math.PI / 2 : -Math.PI / 2, 0], { bend: 0.02, cup: 0.6, blunt: 0.4 });
+  // engraved relief: a long S down the front of the thigh and of the greave, a rim round the knee cop, a double cuff above the hoof
+  { const fr = (o, v, t, d, z) => v3(o).clone().addScaledVector(v, t).addScaledVector(v.clone().cross(ZA).normalize(), -d).add(new THREE.Vector3(0, 0, z)).toArray();
+    taper(F, PALE, [fr(hip, hk, 0.3, 0.74 * k, -0.2 * k), fr(hip, hk, 0.48, 0.66 * k, 0.2 * k), fr(hip, hk, 0.66, 0.56 * k, -0.14 * k), fr(hip, hk, 0.84, 0.46 * k, 0.1 * k)], (u) => 0.022 * k + 0.02 * k * Math.sin(Math.PI * u), { seg: 20, rad: 6 });
+    taper(F, PALE, [fr(knee, ka, 0.2, 0.44 * k, 0.13 * k), fr(knee, ka, 0.4, 0.38 * k, -0.13 * k), fr(knee, ka, 0.6, 0.32 * k, 0.1 * k), fr(knee, ka, 0.8, 0.3 * k, -0.06 * k)], (u) => 0.02 * k + 0.018 * k * Math.sin(Math.PI * u), { seg: 20, rad: 6 });
+    ring(F, PALE, knee, ankle, 0.8, 0.3 * k, 0.03); ring(F, PALE, hip, knee, 0.16, 0.71 * k, 0.03).scale.set(1.2, 0.86, 1); }
   ball(F, DEEP, 0.27 * k, ankle);
   if (kind === 'hoof') { lathe(F, DEEP, ankle, foot, [[0, 0.25 * k], [0.3, 0.31 * k], [0.5, 0.28 * k], [0.58, 0.4 * k], [1, 0.52 * k]], [1, 1], 28); ring(F, PALE, ankle, foot, 0.56, 0.41 * k, 0.045); feather(F, GOLD, 0.7 * k, 0.16 * k, [ankle[0] - 0.2 * k, ankle[1] + 0.05, ankle[2]], [0, s > 0 ? -Math.PI / 2 : Math.PI / 2, 0.9], { bend: 0.3, blunt: 0.45 }); }
   else { lathe(F, GOLD, ankle, foot, [[0, 0.26 * k], [0.6, 0.3 * k], [1, 0.36 * k]]); const p = group(F, foot); blob(p, GOLD, [0.3 * k, 0.06, 0], [0.7 * k, 0.32 * k, 0.56 * k]); shell(p, DEEP, 0.56 * k, [0.12 * k, 0.03, 0], [0, Math.PI / 2, 0], { phi: 2.4, theta: 1.2, scale: [1.05, 0.75, 1.1] });
@@ -51,10 +56,10 @@ lathe(F, SATIN, [1.75, 3.95, 0], [2.15, 6.0, 0], [[0, 0.5], [0.08, 0.98], [0.25,
 for (const s of [-1, 1]) swirl(F, [3.05, 5.1, s * 0.5], [0, 0, 1], [-0.19, 1, 0], 0.22, 1.7, s);
 // ================= legs: long, straight and slim, the near fore leg raised with the hoof tucked back =================
 F = F0;
-leg([1.25, 5.4, -0.74], [1.35, 3.2, -0.78], [1.3, 1.2, -0.78], [1.42, 0.14, -0.78], -1, 0.98);
-leg([1.3, 5.45, 0.74], [2.7, 4.6, 0.8], [2.75, 2.9, 0.8], [2.2, 2.2, 0.8], 1, 0.98);
-leg([-1.85, 5.15, 0.64], [-1.5, 3.25, 0.7], [-2.1, 1.45, 0.7], [-1.95, 0.14, 0.7], 1, 0.98);
-leg([-1.85, 5.15, -0.64], [-1.7, 3.25, -0.7], [-2.5, 1.5, -0.7], [-2.4, 0.14, -0.7], -1, 0.98);
+leg([1.25, 5.4, -0.74], [1.35, 3.2, -0.78], [1.3, 1.2, -0.78], [1.42, 0.14, -0.78], -1, 1.16);
+leg([1.3, 5.45, 0.74], [2.7, 4.6, 0.8], [2.75, 2.9, 0.8], [2.2, 2.2, 0.8], 1, 1.16);
+leg([-1.85, 5.15, 0.64], [-1.5, 3.25, 0.7], [-2.1, 1.45, 0.7], [-1.95, 0.14, 0.7], 1, 1.16);
+leg([-1.85, 5.15, -0.64], [-1.7, 3.25, -0.7], [-2.5, 1.5, -0.7], [-2.4, 0.14, -0.7], -1, 1.16);
 F = B;
 const tail = group(F, [-2.45, 4.95, 0]); taper(tail, GOLD, [[0, 0, 0], [-0.5, 0.5, 0], [-0.6, 1.1, 0]], (u) => 0.17 - u * 0.06, { seg: 16 }); tuft(tail, [-0.6, 1.1, 0], 1.9, 5, 0.75, 0.13);
 // ================= the long upright neck, the head with chin tucked, the beard =================
