@@ -10,22 +10,22 @@ There are no mesh files, no textures and no Blender. Each statue is a set of for
 
 | Sign | Object form | File |
 |---|---|---|
-| Aries | Ram | `signs/aries.js` |
-| Taurus | Bull | `signs/taurus.js` |
+| Aries | Standing ram with great spiral horns | `signs/aries.js` |
+| Taurus | Standing bull with spikes | `signs/taurus.js` |
 | Gemini | Bust with two faces and four raised arms | `signs/gemini.js` |
-| Cancer | Crab | `signs/cancer.js` |
-| Leo | Lion | `signs/leo.js` |
-| Virgo | Kneeling winged maiden | `signs/virgo.js` |
-| Libra | Balance with its weapons | `signs/libra.js` |
-| Scorpio | Scorpion | `signs/scorpio.js` |
+| Cancer | Low wide crab | `signs/cancer.js` |
+| Leo | Crouching lion | `signs/leo.js` |
+| Virgo | Kneeling winged maiden at prayer | `signs/virgo.js` |
+| Libra | Balance on an armour mound, with a trident and two rods | `signs/libra.js` |
+| Scorpio | Scorpion with a bead tail | `signs/scorpio.js` |
 | Sagittarius | Winged centaur archer | `signs/sagittarius.js` |
-| Capricorn | Goat | `signs/capricorn.js` |
-| Aquarius | Water bearer | `signs/aquarius.js` |
-| Pisces | Two fish | `signs/pisces.js` |
+| Capricorn | Standing goat with lyre horns | `signs/capricorn.js` |
+| Aquarius | Bust of a maiden who holds an urn above her head | `signs/aquarius.js` |
+| Pisces | One level fish on a stand | `signs/pisces.js` |
 
 ## How close are they?
 
-These are interpretations, not replicas. Sagittarius and Gemini were corrected against reference photos and the original design sheet. The other ten were sculpted from memory of the designs, so their poses and details differ from the official object forms. Corrections are welcome.
+These are interpretations, not replicas. Each statue was checked against the original design sheet and, where one exists, a product photo of the object form. The forms and poses follow the official designs. The fine surface detail does not: hand-written formulas cannot match a sculpted mesh. Corrections are welcome.
 
 ![The twelve title frames](out/titles.jpg)
 
