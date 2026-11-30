@@ -21,6 +21,12 @@ There are no mesh files, no textures and no Blender. Each statue is a set of for
 | Aquarius | Water bearer | `signs/aquarius.js` |
 | Pisces | Two fish | `signs/pisces.js` |
 
+## How close are they?
+
+These are interpretations, not replicas. Sagittarius and Gemini were corrected against reference photos and the original design sheet. The other ten were sculpted from memory of the designs, so their poses and details differ from the official object forms. Corrections are welcome.
+
+![The twelve title frames](out/titles.jpg)
+
 ## Look at the statues
 
 ```bash
@@ -43,7 +49,7 @@ For each sign the script writes `out/<sign>.wav` (the score), `out/<sign>.mp4` (
 
 You need `ffmpeg`, Google Chrome, and Python 3 with `numpy`, `scipy`, `pillow` and `playwright`.
 
-The films are not in git because they are large. They are attached to the GitHub release.
+The films are not in git because they are large. Download them from the [v1.0 release](https://github.com/AlexLisong/twelve-gold/releases/tag/v1.0).
 
 ## How it works
 
