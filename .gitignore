@@ -3,3 +3,5 @@ out/*.mp4
 shots/
 __pycache__/
 .DS_Store
+
+out/social/
