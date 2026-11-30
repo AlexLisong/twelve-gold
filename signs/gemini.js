@@ -2,13 +2,11 @@
 // Engraved foot plates, a flared column of three mirror lames under a scroll belt, an angular chest block, a bar of banded upper arms,
 // and four raised arms made from the leg armour: a teardrop knee guard, a smooth calf, a box gauntlet with a flared cuff, a clawed hand.
 // A fan model sculpted by code; no mesh from any statue is used.
-import { fig, GOLD, DEEP, PALE, UP, v3, shadow, taper, lathe, ring, feather, swirl, ball, plate, group, blob, mat, THREE } from '../lib/sculpt.js';
+import { fig, GOLD, DEEP, PALE, SATIN, SILVER, DARK, RUBY as GEM, UP, v3, shadow, taper, lathe, ring, feather, swirl, ball, plate, group, blob, THREE } from '../lib/sculpt.js';
 
 const hang = (par, m, L, W, pos, yaw, tilt = 0.2, o = {}) => { const g = group(par, pos, [0, yaw, 0]); feather(g, m, L, W, [0, 0, 0], [-tilt, 0, Math.PI], o); return g; };
 const rise = (par, m, L, W, pos, yaw, tilt = 0.15, o = {}) => { const g = group(par, pos, [0, yaw, 0]); feather(g, m, L, W, [0, 0, 0], [tilt, 0, 0], o); return g; };
 const hoop = (par, m, R, r, y, sx = 1, sz = 1) => { const t = shadow(new THREE.Mesh(new THREE.TorusGeometry(R, r, 10, 48), m)); t.rotation.x = Math.PI / 2; t.scale.set(sx, sz, 1); t.position.y = y; par.add(t); return t; };
-const SATIN = PALE.clone(); SATIN.color.set('#f1cb66'); SATIN.roughness = 0.34;          // the smooth leg armour is a paler, softer gold on the statue
-const GEM = mat('#c1121f', { metal: 0.2, rough: 0.12, emissive: '#7a0010', ei: 0.9 }), SILVER = mat('#eef0f4', { metal: 1, rough: 0.18 }), DARK = mat('#120c05', { metal: 0.5, rough: 0.6 });
 /** An angular armour block from A to B: a box whose cross-section goes from half-sizes a (at A) to b (at B). Flat faces, hard edges, gold trims on the long edges. */
 function block(par, m, A, B, a, b, trim = PALE) {
   const p0 = v3(A), d = v3(B).clone().sub(p0), len = d.length(), g = new THREE.BoxGeometry(2, len, 2), p = g.attributes.position;

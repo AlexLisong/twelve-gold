@@ -1,6 +1,6 @@
 """social.py: the share kit, built from the twelve finished films in out/.
 
-out/social/cover.png        1920x1080 cover: the title and all twelve statues
+out/social/cover.png        1920x1080 cover: the title and all twelve statues (no technical text; it is for fans)
 out/social/twelve-gold.mp4  1080x1920, 44 s: every statue in zodiac order, cut on the beat, the key rises twice
 Run from the project root after ./build.sh. Needs ffmpeg, numpy and pillow."""
 import subprocess
@@ -69,8 +69,8 @@ def cover() -> None:
     spaced(d, cw / 2, 34, "TWELVE GOLD", font(SERIF, 112), GOLD + (255,), 30)
     layer = glow(layer, 18, 0.55)
     d = ImageDraw.Draw(layer)
-    spaced(d, cw / 2, 176, "12 gold statues · 0 mesh files · every one is a formula in JavaScript", font(SANS, 27), MIST + (255,), 3)
-    spaced(d, cw / 2, 218, "黄金十二宫 · 黄金圣衣 · 黄金聖衣", font(CJK, 24), PALE + (255,), 8)
+    spaced(d, cw / 2, 176, "THE TWELVE GOLD CLOTHS OF THE ZODIAC", font(SANS, 27), MIST + (255,), 9)
+    spaced(d, cw / 2, 218, "黄金十二宫 · 黄金圣衣 · 黄金十二宮 · 黄金聖衣", font(CJK, 24), PALE + (255,), 8)
     img = Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB")
     img.save(SOC / "cover.png")
 
@@ -117,7 +117,7 @@ def end_card() -> Path:
     layer = glow(layer, 14, 0.55)
     d = ImageDraw.Draw(layer)
     spaced(d, W / 2, 222, "黄金十二宫 · 黄金圣衣 · 黄金聖衣", font(CJK, 34), PALE + (255,), 8)
-    spaced(d, W / 2, 1640, "SCULPTED IN CODE · THREE.JS · NO MESH FILES", font(SANS, 28), MIST + (255,), 6)
+    spaced(d, W / 2, 1640, "THE TWELVE GOLD CLOTHS OF THE ZODIAC", font(SANS, 28), MIST + (255,), 8)
     spaced(d, W / 2, 1712, "alexlisong.github.io/twelve-gold", font(SERIF, 42), GOLD + (255,), 3)
     spaced(d, W / 2, 1800, "Fan work. Saint Seiya belongs to Masami Kurumada.", font(SANS, 24), MIST + (255,), 2)
     p = TMP / "end.png"

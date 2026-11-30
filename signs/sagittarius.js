@@ -1,7 +1,7 @@
 // The Sagittarius cloth in its object form: a golden winged centaur drawing a bow (three.js).
 // v4: statue proportions (long legs, short barrel, tall archer), one polished gold, engraved swirls. Sculpted by code. Lathe-turned armour, tapered tubes, bent and cupped feathers with ridges, trimmed shells.
 // A fan model made by hand; no mesh from any statue is used.
-import { fig, GOLD, DEEP, PALE, UP, v3, shadow, taper, lathe, ring, feather, shell, swirl, ball, plate, group, THREE } from '../lib/sculpt.js';
+import { fig, GOLD, DEEP, PALE, SATIN, UP, v3, shadow, taper, lathe, ring, feather, shell, swirl, ball, plate, group, THREE } from '../lib/sculpt.js';
 const STR = new THREE.LineBasicMaterial({ color: '#ffe9b0' });
 const arcPts = (x, R, a0, a1, n = 16, y0 = 4.3) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / n; return [x, y0 + Math.cos(a) * R * 1.04, Math.sin(a) * R * 0.92]; });
 // ================= the horse: a short deep barrel on long armoured legs =================
@@ -92,9 +92,9 @@ const wings = [-1, 1].map((s) => {
   const row = (nf, u0, u1, a0, a1, L0, L1, W, m, dz, bend, blunt) => { for (let i = 0; i < nf; i++) { const u = i / (nf - 1), p = curve.getPointAt(u0 + (u1 - u0) * u), ang = a0 + (a1 - a0) * Math.pow(u, 0.85), L = L0 + (L1 - L0) * Math.sin(u * Math.PI * 0.5);
     feather(w, typeof m === 'function' ? m(i) : m, L, W * (0.85 + 0.3 * u), [p.x, p.y, p.z + dz + i * 0.014], [0, 0, ang - Math.PI / 2], { bend, cup: 0.2, blunt }); } };
   row(15, 0.16, 1.0, 4.68, 4.12, 3.4, 6.4, 0.44, GOLD, 0, 0.045, 0.36);
-  row(13, 0.12, 0.97, 4.64, 4.14, 2.4, 4.3, 0.42, DEEP, 0.11, 0.05, 0.36);
+  row(13, 0.12, 0.97, 4.64, 4.14, 2.4, 4.3, 0.42, SATIN, 0.11, 0.05, 0.36);
   row(11, 0.08, 0.94, 4.6, 4.16, 1.5, 2.6, 0.38, GOLD, 0.22, 0.06, 0.45);
-  row(10, 0.04, 0.9, 4.55, 4.18, 0.9, 1.3, 0.32, PALE, 0.33, 0.1, 0.5);
+  row(10, 0.04, 0.9, 4.55, 4.18, 0.9, 1.3, 0.32, SATIN, 0.33, 0.1, 0.5);
   return root;
 });
 const C = [-0.3, 8.3, 0];

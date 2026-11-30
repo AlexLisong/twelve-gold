@@ -1,25 +1,24 @@
 // The Aquarius cloth in its object form: a bust. A maiden's masked face under a jewelled tiara, a breastplate that narrows to a vase-like foot,
 // two great rounded shoulder shields that stand at the sides, and two arms that hold a large urn level above the head, its open mouth to the front.
 // A fan model sculpted by code; no mesh from any statue is used.
-import { fig, GOLD, DEEP, PALE, v3, shadow, taper, lathe, ring, feather, shell, swirl, ball, plate, group, blob, mat, THREE } from '../lib/sculpt.js';
+import { fig, GOLD, DEEP, PALE, SATIN, SAPPHIRE, DARK, v3, shadow, taper, lathe, ring, feather, shell, swirl, ball, plate, group, blob, THREE } from '../lib/sculpt.js';
 
 const hang = (par, m, L, W, pos, yaw, tilt = 0.2, o = {}) => { const g = group(par, pos, [0, yaw, 0]); feather(g, m, L, W, [0, 0, 0], [-tilt, 0, Math.PI], o); return g; };
 const rise = (par, m, L, W, pos, yaw, tilt = 0.15, o = {}) => { const g = group(par, pos, [0, yaw, 0]); feather(g, m, L, W, [0, 0, 0], [tilt, 0, 0], o); return g; };
 const cop = (par, m, R, pos, yaw, pitch, o) => { const g = shell(par, m, R, pos, [0, 0, 0], o); g.rotation.set(pitch, yaw, 0, 'YXZ'); return g; };
 const hoop = (par, m, R, r, y, sx = 1, sz = 1) => { const t = shadow(new THREE.Mesh(new THREE.TorusGeometry(R, r, 10, 56), m)); t.rotation.x = Math.PI / 2; t.scale.set(sx, sz, 1); t.position.y = y; par.add(t); return t; };
-const SATIN = PALE.clone(); SATIN.color.set('#f1cb66'); SATIN.roughness = 0.34;
-const JEWEL = mat('#19b8cc', { metal: 0.25, rough: 0.1, emissive: '#06586a', ei: 0.9 }), DARK = mat('#120c05', { metal: 0.5, rough: 0.6 }); DARK.side = THREE.DoubleSide;
+const JEWEL = SAPPHIRE; DARK.side = THREE.DoubleSide;
 /** A curved mask: brow, nose, eyes, cheeks, lips, chin. Faces +z before yaw. */
 function face(par, yaw) {
   const g = group(par, [0, 0, 0], [0, yaw, 0]);
   plate(g, DEEP, [[0, 0.5], [0.28, 0.38], [0.35, -0.12], [0.15, -0.5], [0, -0.63], [-0.15, -0.5], [-0.35, -0.12], [-0.28, 0.38]], 0.06, [0, -0.06, 0.45]);
-  blob(g, PALE, [0, -0.06, 0.43], [0.265, 0.47, 0.17]);
-  taper(g, PALE, [[0, 0.2, 0.585], [0, 0.05, 0.615], [0, -0.1, 0.685], [0, -0.165, 0.63]], (u) => 0.03 + 0.04 * u, { seg: 10, rad: 8 });
+  blob(g, SATIN, [0, -0.06, 0.43], [0.265, 0.47, 0.17]);
+  taper(g, SATIN, [[0, 0.2, 0.585], [0, 0.05, 0.615], [0, -0.1, 0.685], [0, -0.165, 0.63]], (u) => 0.03 + 0.04 * u, { seg: 10, rad: 8 });
   for (const q of [-1, 1]) { blob(g, DEEP, [q * 0.125, 0.055, 0.58], [0.09, 0.034, 0.02], [0, 0, q * 0.1]);
     taper(g, GOLD, [[q * 0.03, 0.16, 0.6], [q * 0.14, 0.18, 0.6], [q * 0.25, 0.13, 0.55]], (u) => 0.034 - 0.016 * u, { seg: 8, rad: 6 });
-    blob(g, PALE, [q * 0.15, -0.12, 0.53], [0.1, 0.1, 0.035]); blob(g, GOLD, [q * 0.035, -0.165, 0.635], [0.035, 0.03, 0.03]); }
+    blob(g, SATIN, [q * 0.15, -0.12, 0.53], [0.1, 0.1, 0.035]); blob(g, SATIN, [q * 0.035, -0.165, 0.635], [0.035, 0.03, 0.03]); }
   taper(g, DEEP, [[-0.09, -0.3, 0.565], [0, -0.29, 0.6], [0.09, -0.3, 0.565]], 0.022, { seg: 8, rad: 6 });
-  taper(g, GOLD, [[-0.065, -0.345, 0.565], [0, -0.35, 0.595], [0.065, -0.345, 0.565]], 0.02, { seg: 6, rad: 6 }); blob(g, PALE, [0, -0.45, 0.505], [0.09, 0.07, 0.045]);
+  taper(g, GOLD, [[-0.065, -0.345, 0.565], [0, -0.35, 0.595], [0.065, -0.345, 0.565]], 0.02, { seg: 6, rad: 6 }); blob(g, SATIN, [0, -0.45, 0.505], [0.09, 0.07, 0.045]);
   return g;
 }
 
@@ -33,12 +32,13 @@ for (const [a, L, W, m, tilt] of [[0, 3.3, 0.86, GOLD, 0.3], [0.85, 1.75, 1.05, 
   hang(body, m, L, W, [Math.cos(a) * 1.32 * SX, 3.36, s * Math.sin(a) * 1.32], Math.PI / 2 - s * a, tilt, { blunt: a === 0 ? 0.5 : 0.75, cup: 0.4, bend: 0.02 });
 for (const s of [-1, 1]) { const a = s * 0.85, c = Math.cos(a), z = Math.sin(a); swirl(body, [c * 1.74 * SX, 2.5, z * 1.74], [-z, 0, c], [-c * 0.3, 0.95, -z * 0.3], 0.44, 1.9, s); }
 lathe(body, DEEP, [0, 3.3, 0], [0, 3.85, 0], [[0, 1.3], [0.2, 1.38], [0.8, 1.34], [1, 1.2]], [SX, 1], 64); hoop(body, PALE, 1.38, 0.06, 3.4, SX, 1); hoop(body, PALE, 1.34, 0.06, 3.76, SX, 1);
-plate(body, PALE, [[0, -0.3], [0.22, 0], [0, 0.3], [-0.22, 0]], 0.08, [1.28, 3.58, 0], [0, Math.PI / 2, 0]);
+plate(body, GOLD, [[0, -0.3], [0.22, 0], [0, 0.3], [-0.22, 0]], 0.08, [1.28, 3.58, 0], [0, Math.PI / 2, 0]);
 
 // ================= the breastplate: wide at the shoulders, a clean shield at the front with two great scrolls and a jewel at the throat =================
 lathe(body, GOLD, [0, 3.7, 0], [0, 6.85, 0], [[0, 1.18], [0.14, 1.24], [0.5, 1.7], [0.74, 1.95], [0.9, 1.55], [1, 0.72]], [0.62, 0.84], 72);
 plate(body, SATIN, [[0, -1.25], [0.7, -0.8], [0.98, 0.3], [0.86, 1.05], [0.28, 0.9], [0, 1.1], [-0.28, 0.9], [-0.86, 1.05], [-0.98, 0.3], [-0.7, -0.8]], 0.14, [1.04, 4.95, 0], [0.19, Math.PI / 2, 0, 'YXZ'], 0.05); for (const y of [4.0, 4.3]) hoop(body, PALE, 1.22, 0.04, y, 0.62, 0.84);
-for (const s of [-1, 1]) { swirl(body, [1.27, 5.3, s * 0.36], [0, 0, 1], [-0.19, 1, 0], 0.3, 1.9, s); swirl(body, [1.36, 4.72, s * 0.3], [0, 0, 1], [-0.19, 1, 0], 0.24, 1.7, -s); }
+for (const s of [-1, 1]) { swirl(body, [1.36, 4.62, s * 0.26], [0, 0, 1], [-0.19, 1, 0], 0.22, 1.8, -s); taper(body, PALE, [[1.37, 4.56, s * 0.5], [1.3, 4.95, s * 0.66], [1.22, 5.4, s * 0.58], [1.17, 5.75, s * 0.3], [1.15, 5.85, s * 0.08]], (u) => 0.03 + 0.03 * Math.sin(Math.PI * u), { seg: 24, rad: 6 }); }
+taper(body, PALE, [[1.42, 4.2, 0], [1.36, 4.6, 0], [1.27, 5.1, 0]], (u) => 0.05 * (1 - u) + 0.015, { seg: 8, rad: 6 });
 plate(body, GOLD, [[0, -0.42], [0.3, -0.12], [0.3, 0.16], [0, 0.42], [-0.3, 0.16], [-0.3, -0.12]], 0.1, [0.92, 6.4, 0], [0.3, Math.PI / 2, 0, 'YXZ']);
 plate(body, JEWEL, [[0, -0.28], [0.17, 0], [0, 0.28], [-0.17, 0]], 0.08, [0.99, 6.42, 0], [0.3, Math.PI / 2, 0, 'YXZ']);
 taper(body, PALE, [[-0.86, 3.9, 0], [-1.2, 5.0, 0], [-1.42, 6.0, 0], [-0.9, 6.8, 0]], (u) => 0.08 + 0.04 * Math.sin(u * 12.6) ** 2, { seg: 30, rad: 8 }); hang(body, DEEP, 2.6, 0.85, [-1.4, 6.3, 0], -Math.PI / 2, 0.02, { blunt: 0.4, cup: 0.3 });
@@ -60,23 +60,21 @@ for (const s of [-1, 1]) {
 // ================= the pauldrons: a round gold dome with a thick pale rim and a scroll, a great pale wing that sweeps up and out to a point, a short flap below =================
 const shields = [-1, 1].map((s) => {
   const g = group(fig, [-0.05, 6.95, s * 2.25]);
-  blob(g, GOLD, [0, 0, 0], [1.12, 0.98, 1.16]); cop(g, SATIN, 1.24, [0, -0.06, 0], s > 0 ? 0 : Math.PI, 0.35, { phi: 3.6, theta: 1.32, scale: [1.02, 0.9, 1.02] });
-  swirl(g, [1.02, 0.15, s * 0.3], [0, 0, 1], [0, 1, 0], 0.36, 1.9, s); taper(g, PALE, [[1.0, -0.5, s * -0.3], [1.12, -0.3, s * 0.2], [0.95, -0.2, s * 0.8]], 0.05, { seg: 12, rad: 6 });
+  blob(g, DEEP, [0, 0.1, 0], [0.95, 0.42, 1.0]); cop(g, SATIN, 1.24, [0, -0.06, 0], s > 0 ? 0 : Math.PI, 0.35, { phi: 4.4, theta: 1.75, scale: [1.02, 0.9, 1.02] }); cop(g, GOLD, 0.98, [0, 0.2, 0], s > 0 ? 0 : Math.PI, 0.2, { phi: 3.4, theta: 1.2, scale: [1.02, 0.9, 1.02] });
+  swirl(g, [0.96, 0.42, s * 0.25], [0, 0, 1], [-0.3, 1, 0], 0.34, 1.9, s);
   // the wing: pale outside, a gold panel inside, a raised rim; it leans outward and a little back
   const wing = (L, W, pos, tilt, yaw, m, o = {}) => { const w = group(g, pos); w.rotation.set(s * tilt, Math.PI / 2 - s * yaw, 0, 'XYZ'); feather(w, m, L, W, [0, 0, 0], [0, 0, 0], { bend: 0.05, cup: 0.22, blunt: 0.62, depth: 0.08, ...o }); return w; };
   wing(4.3, 1.05, [-0.15, 0.1, s * 0.75], 0.62, 0.25, SATIN); wing(3.3, 0.66, [-0.02, 0.5, s * 0.98], 0.62, 0.25, GOLD, { ridge: false, depth: 0.06 });
   wing(2.3, 0.8, [-0.2, -0.1, s * 0.9], 2.35, 0.2, SATIN, { blunt: 0.5 }); wing(1.5, 0.5, [-0.08, -0.25, s * 1.05], 2.35, 0.2, GOLD, { ridge: false, blunt: 0.5 });
-  { const w = group(g, [0.06, 0.5, s * 0.98]); w.rotation.set(s * 0.62, Math.PI / 2 - s * 0.25, 0, 'XYZ'); swirl(w, [0, 1.3, 0.12], [1, 0, 0], [0, 1, 0], 0.3, 1.8, s); taper(w, PALE, [[-0.2, 0.3, 0.1], [0.1, 0.9, 0.12], [-0.05, 2.0, 0.14], [0.08, 2.8, 0.16]], 0.04, { seg: 16, rad: 6 }); }
   taper(fig, GOLD, [[-0.2, 6.3, s * 1.3], [-0.2, 6.7, s * 1.8], [-0.1, 6.9, s * 2.2]], 0.42, { seg: 10, rad: 10 });
   return g;
 });
 
 // ================= the arms: they rise behind the head and close on the urn =================
 for (const s of [-1, 1]) { const S = [-0.1, 7.7, s * 2.9], E = [0.0, 10.75, s * 4.25], H = [0.1, 11.55, s * 1.3];
-  lathe(fig, GOLD, S, E, [[0, 0.4], [0.25, 0.5], [0.75, 0.46], [1, 0.4]], [1, 1], 32); for (const [t, R] of [[0.25, 0.51], [0.55, 0.49], [0.85, 0.44]]) ring(fig, PALE, S, E, t, R, 0.04);
-  ball(fig, DEEP, 0.42, E); cop(fig, SATIN, 0.62, E, s > 0 ? 0 : Math.PI, 0.9, { phi: 3.4, theta: 1.25 });
-  lathe(fig, GOLD, E, H, [[0, 0.4], [0.08, 0.56], [0.35, 0.5], [0.6, 0.42], [0.62, 0.5], [0.9, 0.4], [1, 0.34]], [1, 1], 32); for (const [t, R] of [[0.08, 0.57], [0.35, 0.51], [0.62, 0.51], [0.9, 0.41]]) ring(fig, PALE, E, H, t, R, 0.04);
-  for (const t of [0.2, 0.48, 0.76]) { const q = E.map((v, i) => v + (H[i] - v) * t); plate(fig, PALE, [[0, -0.18], [0.12, 0], [0, 0.18], [-0.12, 0]], 0.05, [q[0] + 0.5, q[1], q[2]], [0, Math.PI / 2, 0]); }
+  lathe(fig, GOLD, S, E, [[0, 0.4], [0.25, 0.5], [0.75, 0.46], [1, 0.4]], [1, 1], 32); for (const [t, R] of [[0.25, 0.51], [0.85, 0.44]]) ring(fig, PALE, S, E, t, R, 0.04);
+  ball(fig, DEEP, 0.36, E); cop(fig, SATIN, 0.66, E, s > 0 ? 0 : Math.PI, 0.9, { phi: 3.4, theta: 1.25 });
+  lathe(fig, GOLD, E, H, [[0, 0.4], [0.08, 0.56], [0.35, 0.5], [0.6, 0.42], [0.62, 0.5], [0.9, 0.4], [1, 0.34]], [1, 1], 32); for (const [t, R] of [[0.08, 0.57], [0.62, 0.51]]) ring(fig, PALE, E, H, t, R, 0.04);
   blob(fig, DEEP, [0.1, 11.55, s * 1.25], [0.4, 0.38, 0.38]); }
 
 // ================= the urn: level above the head, a round belly, a narrow neck, a wide rolled mouth that opens to the front =================
@@ -84,8 +82,8 @@ const urn = group(fig, [0.15, 11.55, 0], [0, 0.5, -0.16]); urn.scale.setScalar(0
 { const A = [-2.1, 0, 0], B = [2.25, 0, 0];
   lathe(urn, GOLD, A, B, [[0, 0.05], [0.05, 0.7], [0.18, 1.24], [0.4, 1.42], [0.6, 1.24], [0.74, 0.86], [0.82, 0.8], [0.93, 1.14], [1, 1.26]], [1, 1], 64);
   lathe(urn, DARK, [0.9, 0, 0], [2.24, 0, 0], [[0, 0.02], [0.02, 0.7], [0.5, 0.74], [1, 1.2]], [1, 1], 48);
-  ring(urn, PALE, A, B, 1.0, 1.27, 0.1); ring(urn, PALE, A, B, 0.93, 1.16, 0.05); ring(urn, PALE, A, B, 0.78, 0.84, 0.07); ring(urn, PALE, A, B, 0.4, 1.43, 0.05); ring(urn, PALE, A, B, 0.18, 1.25, 0.05); ball(urn, PALE, 0.2, [-2.12, 0, 0]);
-  for (const s of [-1, 1]) { swirl(urn, [-0.6, 0.25, s * 1.38], [1, 0, 0], [0, 1, 0], 0.5, 1.9, s); swirl(urn, [-0.7, 1.36, s * 0.3], [1, 0, 0], [0, 0, 1], 0.34, 1.6, -s);
+  ring(urn, PALE, A, B, 1.0, 1.27, 0.1); ring(urn, PALE, A, B, 0.78, 0.84, 0.07); lathe(urn, SATIN, [-0.5, 0, 0], [0.4, 0, 0], [[0, 1.42], [0.5, 1.45], [1, 1.3]], [1, 1], 64); ring(urn, PALE, A, B, 0.37, 1.44, 0.05); ring(urn, PALE, A, B, 0.57, 1.31, 0.05); ball(urn, PALE, 0.2, [-2.12, 0, 0]);
+  for (const s of [-1, 1]) { swirl(urn, [-0.6, 0.25, s * 1.38], [1, 0, 0], [0, 1, 0], 0.5, 1.9, s);
     taper(urn, PALE, [[1.3, 0.2, s * 0.8], [1.2, 0.5, s * 1.5], [0.5, 0.6, s * 1.75], [0.05, 0.2, s * 1.5], [0.3, -0.05, s * 1.36]], (u) => 0.1 - 0.03 * u, { seg: 24, rad: 8 }); } }
 
 export const meta = {

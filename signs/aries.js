@@ -1,7 +1,7 @@
 // The Aries cloth in its object form, after the product photos: a golden ram on four tall straight legs. Round shoulder domes, swept plates over the haunches, a narrow face carried low,
 // and two long pale horns that rise, loop back and down, and sweep out to the sides.
 // A fan model sculpted by code; no mesh from any statue is used.
-import { fig, GOLD, DEEP, PALE, UP, ZA, v3, shadow, taper, lathe, ring, feather, shell, swirl, blob, ball, plate, group, THREE } from '../lib/sculpt.js';
+import { fig, GOLD, DEEP, PALE, UP, ZA, v3, shadow, taper, lathe, ring, feather, shell, swirl, blob, ball, plate, group, THREE, SATIN, RUBY, SAPPHIRE, EMERALD } from '../lib/sculpt.js';
 
 const arc = (x, y0, R, half, n = 16) => Array.from({ length: n + 1 }, (_, i) => { const a = -half + (2 * half * i) / n; return [x, y0 + Math.cos(a) * R * 1.04, Math.sin(a) * R * 0.92]; });
 /** A clean armour band over the back at x: an open half-cylinder with a trim on each edge and one large swirl on each flank. */
@@ -24,39 +24,33 @@ function spike(parent, A, B, r, m = PALE) { lathe(parent, m, A, B, [[0, r * 0.92
 function leg(hip, knee, ankle, foot, s, k = 1, kind = 'hoof') {
   lathe(F, GOLD, hip, knee, [[0, 0.5 * k], [0.14, 0.7 * k], [0.4, 0.62 * k], [0.75, 0.45 * k], [1, 0.37 * k]], [1.2, 0.86], 36); ring(F, PALE, hip, knee, 0.9, 0.4 * k, 0.045);
   const hk = v3(knee).clone().sub(v3(hip)), dn = hk.clone().normalize(), fwd = hk.clone().cross(ZA).normalize(), tc = v3(hip).clone().addScaledVector(hk, 0.3), side = new THREE.Vector3(0, 0, s);
-  shell(F, DEEP, 0.78 * k, tc.clone().addScaledVector(side, -0.1 * k).toArray(), [0, 0, 0], { phi: 2.5, theta: 1.2, scale: [1.05, 1.25, 0.82] }).quaternion.setFromUnitVectors(UP, dn.clone().negate().addScaledVector(side, 1.3).normalize());
+  shell(F, SATIN, 0.78 * k, tc.clone().addScaledVector(side, -0.1 * k).toArray(), [0, 0, 0], { phi: 2.5, theta: 1.2, scale: [1.05, 1.25, 0.82] }).quaternion.setFromUnitVectors(UP, dn.clone().negate().addScaledVector(side, 1.3).normalize());
   swirl(F, [tc.x, tc.y, tc.z + s * 0.6 * k], dn.toArray(), fwd.toArray(), 0.3 * k, 1.7, s);
-  ball(F, DEEP, 0.38 * k, knee); shell(F, GOLD, 0.52 * k, v3(knee).clone().addScaledVector(fwd, -0.1 * k).toArray(), [0, 0, Math.atan2(fwd.y, fwd.x) + Math.PI / 2], { phi: 2.8, theta: 1.25, scale: [1, 1.18, 0.95] });
+  ball(F, DEEP, 0.3 * k, knee); shell(F, GOLD, 0.52 * k, v3(knee).clone().addScaledVector(fwd, -0.1 * k).toArray(), [0, 0, Math.atan2(fwd.y, fwd.x) + Math.PI / 2], { phi: 2.8, theta: 1.25, scale: [1, 1.18, 0.95] });
   lathe(F, GOLD, knee, ankle, [[0, 0.34 * k], [0.1, 0.46 * k], [0.35, 0.38 * k], [0.75, 0.28 * k], [0.92, 0.31 * k], [1, 0.27 * k]], [1, 1], 32); ring(F, PALE, knee, ankle, 0.11, 0.47 * k, 0.045); ring(F, PALE, knee, ankle, 0.9, 0.32 * k, 0.04);
   const ka = v3(ankle).clone().sub(v3(knee)), f2 = ka.clone().cross(ZA).normalize(), sh = group(F, v3(knee).clone().addScaledVector(ka, 0.14).addScaledVector(f2, -0.3 * k).toArray()); sh.quaternion.setFromUnitVectors(UP, ka.clone().normalize());
-  feather(sh, PALE, ka.length() * 0.72, 0.2 * k, [0, 0, 0], [0, s > 0 ? Math.PI / 2 : -Math.PI / 2, 0], { bend: 0.02, cup: 0.6, blunt: 0.4 });
-  // engraved relief: a long S down the front of the thigh and of the greave, a rim round the knee cop, a double cuff above the hoof
-  { const fr = (o, v, t, d, z) => v3(o).clone().addScaledVector(v, t).addScaledVector(v.clone().cross(ZA).normalize(), -d).add(new THREE.Vector3(0, 0, z)).toArray();
-    taper(F, PALE, [fr(hip, hk, 0.3, 0.74 * k, -0.2 * k), fr(hip, hk, 0.48, 0.66 * k, 0.2 * k), fr(hip, hk, 0.66, 0.56 * k, -0.14 * k), fr(hip, hk, 0.84, 0.46 * k, 0.1 * k)], (u) => 0.022 * k + 0.02 * k * Math.sin(Math.PI * u), { seg: 20, rad: 6 });
-    taper(F, PALE, [fr(knee, ka, 0.2, 0.44 * k, 0.13 * k), fr(knee, ka, 0.4, 0.38 * k, -0.13 * k), fr(knee, ka, 0.6, 0.32 * k, 0.1 * k), fr(knee, ka, 0.8, 0.3 * k, -0.06 * k)], (u) => 0.02 * k + 0.018 * k * Math.sin(Math.PI * u), { seg: 20, rad: 6 });
-    ring(F, PALE, knee, ankle, 0.8, 0.3 * k, 0.03); ring(F, PALE, hip, knee, 0.16, 0.71 * k, 0.03).scale.set(1.2, 0.86, 1); }
-  ball(F, DEEP, 0.27 * k, ankle);
+  feather(sh, SATIN, ka.length() * 0.72, 0.2 * k, [0, 0, 0], [0, s > 0 ? Math.PI / 2 : -Math.PI / 2, 0], { bend: 0.02, cup: 0.6, blunt: 0.4 });
+  lathe(F, SATIN, v3(ankle).clone().addScaledVector(ka, -0.1).toArray(), v3(ankle).clone().addScaledVector(ka, 0.07).toArray(), [[0, 0.3 * k], [0.5, 0.37 * k], [1, 0.3 * k]], [1, 1], 28);
   if (kind === 'hoof') { lathe(F, DEEP, ankle, foot, [[0, 0.25 * k], [0.3, 0.31 * k], [0.5, 0.28 * k], [0.58, 0.4 * k], [1, 0.52 * k]], [1, 1], 28); ring(F, PALE, ankle, foot, 0.56, 0.41 * k, 0.045); feather(F, GOLD, 0.7 * k, 0.16 * k, [ankle[0] - 0.2 * k, ankle[1] + 0.05, ankle[2]], [0, s > 0 ? -Math.PI / 2 : Math.PI / 2, 0.9], { bend: 0.3, blunt: 0.45 }); }
   else { lathe(F, GOLD, ankle, foot, [[0, 0.26 * k], [0.6, 0.3 * k], [1, 0.36 * k]]); const p = group(F, foot); blob(p, GOLD, [0.3 * k, 0.06, 0], [0.7 * k, 0.32 * k, 0.56 * k]); shell(p, DEEP, 0.56 * k, [0.12 * k, 0.03, 0], [0, Math.PI / 2, 0], { phi: 2.4, theta: 1.2, scale: [1.05, 0.75, 1.1] });
     for (let j = 0; j < 4; j++) { const z = (j - 1.5) * 0.27 * k, x = 0.8 * k - Math.abs(j - 1.5) * 0.08 * k; ball(p, PALE, 0.16 * k, [x, -0.06, z]); taper(p, DEEP, [[x + 0.08, -0.02, z], [x + 0.28 * k, -0.04, z], [x + 0.38 * k, -0.2, z]], (u) => 0.075 * k * (1 - u) + 0.01, { seg: 6, rad: 6, caps: false }); } }
 }
 
 const F = group(fig, [-0.4, 0, 0]);
-const SATIN = PALE.clone(); SATIN.color.set('#f1cb66'); SATIN.roughness = 0.3;
 // ================= the body: a compact barrel carried high, under two clean plates =================
 const BY = 5.25;
 lathe(F, GOLD, [-2.5, BY, 0], [2.1, BY + 0.25, 0], [[0, 0.35], [0.07, 1.0], [0.25, 1.2], [0.5, 1.1], [0.78, 1.3], [0.94, 1.15], [1, 0.55]], [1.05, 0.98], 48);
-band(-1.3, BY + 0.06, 1.26, 1.2, DEEP, 1.5, 0.3); band(-0.05, BY + 0.14, 1.26, 1.2, GOLD, 1.5, 0.32);
+band(-1.3, BY + 0.06, 1.26, 1.2, SATIN, 1.5, 0.3); band(-0.05, BY + 0.14, 1.26, 1.2, GOLD, 1.5, 0.32);
 taper(F, PALE, [[-2.4, BY + 0.95, 0], [-1.3, BY + 1.4, 0], [-0.05, BY + 1.46, 0], [1.1, BY + 1.75, 0]], (u) => 0.09 + 0.04 * Math.sin(u * 9.4) ** 2, { seg: 40, rad: 8 });
 for (const s of [-1, 1]) {
   // the round shoulder dome over each fore leg, and a smaller one over each hind leg, each with a swirl
   blob(F, GOLD, [1.5, 5.0, s * 1.08], [1.15, 1.2, 1.0]); blob(F, PALE, [1.5, 5.0, s * 2.04], [0.2, 0.2, 0.06]); swirl(F, [1.5, 4.9, s * 2.08], [1, 0, 0], [0, 1, 0], 0.46, 1.9, s); taper(F, PALE, Array.from({ length: 13 }, (_, i) => { const a = -0.3 + i * 0.3; return [1.5 + Math.cos(a) * 1.02, 5.0 + Math.sin(a) * 1.07, s * 1.5]; }), 0.045, { seg: 30, rad: 6 });
   blob(F, GOLD, [-1.75, 5.05, s * 0.9], [0.95, 1.05, 0.8]); swirl(F, [-1.75, 4.95, s * 1.72], [1, 0, 0], [0, 1, 0], 0.34, 1.8, -s);
   // swept plates over the haunch: three angular fins that point back and out
-  for (let k = 0; k < 3; k++) { const g = group(F, [-0.9 - k * 0.5, 6.1 - k * 0.32, s * (1.05 + k * 0.1)], [0, s * (0.5 + k * 0.1), 0]); feather(g, k === 1 ? PALE : GOLD, 2.3 - k * 0.3, 0.55, [0, 0, 0], [s * 0.35, 0, 1.2 + k * 0.12], { bend: -0.08, cup: 0.3, blunt: 0.42 }); }
-  plate(F, DEEP, [[-0.7, -0.5], [0.7, -0.5], [0.9, 0.2], [0, 0.6], [-0.9, 0.2]], 0.1, [-0.6, 5.9, s * 1.12], [s * -0.5, 0, 0]); swirl(F, [-0.6, 5.95, s * 1.22], [1, 0, 0], [0, 0.88, s * -0.48], 0.26, 1.7, s); }
+  for (let k = 0; k < 3; k++) { const g = group(F, [-0.9 - k * 0.5, 6.1 - k * 0.32, s * (1.05 + k * 0.1)], [0, s * (0.5 + k * 0.1), 0]); feather(g, k === 1 ? SATIN : GOLD, 2.3 - k * 0.3, 0.55, [0, 0, 0], [s * 0.35, 0, 1.2 + k * 0.12], { bend: -0.08, cup: 0.3, blunt: 0.42 }); }
+  plate(F, SATIN, [[-0.7, -0.5], [0.7, -0.5], [0.9, 0.2], [0, 0.6], [-0.9, 0.2]], 0.1, [-0.6, 5.9, s * 1.12], [s * -0.5, 0, 0]); swirl(F, [-0.6, 5.95, s * 1.22], [1, 0, 0], [0, 0.88, s * -0.48], 0.26, 1.7, s); }
 // the chest: a V of pointed leaf plates with scrolls
-for (let r = 0; r < 3; r++) for (const i of r === 1 ? [-0.5, 0.5] : [-1, 0, 1]) { const z = i * 0.7; feather(F, r === 1 ? PALE : (i ? GOLD : DEEP), 1.5 - r * 0.1, 0.42, [2.5 - r * 0.2 - Math.abs(z) * 0.3, 6.3 - r * 0.85, z], [0, Math.PI / 2 - z * 0.45, Math.PI - 0.2], { bend: 0.1, cup: 0.3, blunt: 0.5 }); }
+for (let r = 0; r < 3; r++) for (const i of r === 1 ? [-0.5, 0.5] : [-1, 0, 1]) { const z = i * 0.7; feather(F, r === 1 ? SATIN : (i ? GOLD : DEEP), 1.5 - r * 0.1, 0.42, [2.5 - r * 0.2 - Math.abs(z) * 0.3, 6.3 - r * 0.85, z], [0, Math.PI / 2 - z * 0.45, Math.PI - 0.2], { bend: 0.1, cup: 0.3, blunt: 0.5 }); }
 for (const s of [-1, 1]) swirl(F, [2.62, 5.6, s * 0.55], [0, 0, 1], [0.2, 1, 0], 0.26, 1.7, s);
 // ================= legs: four tall straight columns =================
 leg([1.5, 4.5, 1.02], [1.62, 2.75, 1.06], [1.55, 1.05, 1.06], [1.7, 0.14, 1.06], 1, 1.18);
@@ -71,6 +65,7 @@ blob(head, GOLD, [0, 0, 0], [0.86, 0.82, 0.78]);
 lathe(head, GOLD, [0.3, -0.05, 0], [1.85, -0.25, 0], [[0, 0.7], [0.5, 0.54], [0.88, 0.42], [1, 0.26]], [0.9, 0.8]);
 plate(head, DEEP, [[0, 0.9], [0.28, 0.42], [0.2, -0.6], [0, -0.95], [-0.2, -0.6], [-0.28, 0.42]], 0.08, [1.05, 0.4, 0], [-Math.PI / 2, 0, -Math.PI / 2 - 0.1]); taper(head, PALE, [[0.2, 0.84, 0], [1.0, 0.58, 0], [1.8, 0.1, 0]], (u) => 0.07 - 0.03 * u, { seg: 12, rad: 6 });
 blob(head, DEEP, [1.85, -0.25, 0], [0.14, 0.22, 0.28]); lathe(head, DEEP, [0.35, -0.5, 0], [1.6, -0.64, 0], [[0, 0.44], [0.5, 0.36], [1, 0.2]], [0.4, 0.8]);
+blob(head, PALE, [0.62, 0.74, 0], [0.19, 0.05, 0.17], [0, 0, -0.3]); blob(head, RUBY, [0.63, 0.78, 0], [0.12, 0.06, 0.11], [0, 0, -0.3]);
 const horns = [];
 for (const s of [-1, 1]) { ball(head, PALE, 0.12, [0.7, 0.24, s * 0.58]); taper(head, DEEP, [[0.4, 0.42, s * 0.64], [0.7, 0.46, s * 0.56], [1.0, 0.28, s * 0.44]], 0.07, { seg: 10, rad: 6 });
   feather(head, GOLD, 0.8, 0.22, [-0.2, -0.4, s * 0.66], [s * 1.5, 0, 0.5], { bend: 0.15, cup: 0.5 });
@@ -82,10 +77,10 @@ for (const s of [-1, 1]) { ball(head, PALE, 0.12, [0.7, 0.24, s * 0.58]); taper(
 taper(F, PALE, [[2.5, 7.5, 0], [2.3, 8.3, 0], [1.9, 9.2, 0]], (u) => 0.24 * Math.pow(1 - u, 0.8) + 0.015, { seg: 16, rad: 10 });
 
 export const meta = {
-  en: 'ARIES', zh: '白羊座黄金圣衣', jp: '牡羊座の黄金聖衣 · アリエス', C: [0, 6.9, 0], R: 39, base: [-0.3, 8.6, 10.6],
+  en: 'ARIES', zh: '白羊座黄金圣衣', jp: '牡羊座の黄金聖衣 · アリエス', C: [0, 6.7, 0], R: 35, base: [-0.3, 8.6, 10.6],
   glyph: [[[-0.55, 0.12], [-0.5, 0.45], [-0.3, 0.56], [-0.1, 0.4], [0, -0.58], [0.1, 0.4], [0.3, 0.56], [0.5, 0.45], [0.55, 0.12]]],
   focus: [
-    { T: [3.0, 8.4, 0], a: 116, r: 9.5, h: 0.2 }, { T: [1.3, 10.2, -2.6], a: 150, r: 9, h: 0.4 }, { T: [3.4, 8.0, 0], a: 68, r: 7.5 },
+    { T: [2.9, 8.5, 0], a: 118, r: 11, h: 0.4 }, { T: [1.3, 10.2, -2.6], a: 150, r: 9, h: 0.4 }, { T: [3.4, 8.0, 0], a: 68, r: 7.5 },
     { T: [1.2, 6.6, -1.4], a: 150, r: 8, h: 0.8 }, { T: [1.5, 3.4, -1.0], a: 140, r: 7.5, h: 0.4 }, { T: [-1.4, 7.4, -1.3], a: 190, r: 8.5, h: 1.4 }, { T: [2.4, 8.6, 4.0], a: 40, r: 7.5, h: 0.4 }, { T: [2.0, 9.4, 0], a: 92, r: 13, h: 0.4 },
   ],
   animate: (t, { pulse }) => { head.rotation.z = -0.85 + 0.04 * pulse + 0.02 * Math.sin(t * 1.1); tail.rotation.x = Math.sin(t * 2.2) * 0.2; },
