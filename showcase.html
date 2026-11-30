@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold cloth · showcase</title>
+<link rel="icon" href="data:,">
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; } canvas { display: block; }
+.ov { position: fixed; inset: 0; pointer-events: none; }
+#vig { background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0, 0, 0, .72) 100%); }
+#shade { background: linear-gradient(transparent 62%, rgba(0, 0, 0, .8) 80%, rgba(0, 0, 0, .92) 100%); opacity: 0; }
+#fade { background: #000; opacity: 1; }
+.txt { position: fixed; left: 0; right: 0; text-align: center; color: #f6d27a; opacity: 0; pointer-events: none; text-shadow: 0 0 2.2vh rgba(255, 180, 60, .55), 0 .2vh .6vh #000; }
+#title { top: 76.5vh; font: 600 4.3vh/1 Georgia, "Times New Roman", serif; letter-spacing: .36em; padding-left: .2em; }
+#sub { top: 83vh; font: 400 2vh/1 Georgia, "PingFang SC", serif; letter-spacing: .42em; padding-left: .42em; color: #ffe9b8; }
+#jp { top: 86.7vh; font: 400 1.9vh/1 "Hiragino Mincho ProN", "Yu Mincho", serif; letter-spacing: .42em; padding-left: .42em; color: #ffe9b8; }
+#credit { top: 91.2vh; font: 400 1.45vh/1 -apple-system, "Helvetica Neue", sans-serif; letter-spacing: .3em; padding-left: .3em; color: #b9c2d6; text-shadow: none; }
+#go { position: fixed; inset: 0; display: none; place-items: center; background: rgba(0, 0, 0, .45); color: #f6d27a; font: 600 22px Georgia, serif; letter-spacing: .3em; cursor: pointer; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/" } }</script>
+</head>
+<body>
+<script>window.__show = true;</script>
+<script type="module" src="./lib/main.js"></script>
+<div class="ov" id="vig"></div>
+<div class="ov" id="shade"></div>
+<div class="txt" id="title"></div>
+<div class="txt" id="sub"></div>
+<div class="txt" id="jp"></div>
+<div class="txt" id="credit">SCULPTED IN CODE · THREE.JS · NO MESH FILES</div>
+<div class="ov" id="fade"></div>
+<div id="go">▶ PLAY</div>
+</body>
+</html>

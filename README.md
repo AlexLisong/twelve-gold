@@ -1,0 +1,77 @@
+# Twelve Gold
+
+The twelve gold cloths of the zodiac, each in its object form, sculpted in JavaScript.
+
+There are no mesh files, no textures and no Blender. Each statue is a set of formulas in three.js. Each one has a 24-second film that is cut on the beat of an original score.
+
+![The twelve statues](out/twelve.jpg)
+
+| Sign | Object form | File |
+|---|---|---|
+| Aries | Ram | `signs/aries.js` |
+| Taurus | Bull | `signs/taurus.js` |
+| Gemini | Figure with two faces and four arms | `signs/gemini.js` |
+| Cancer | Crab | `signs/cancer.js` |
+| Leo | Lion | `signs/leo.js` |
+| Virgo | Kneeling winged maiden | `signs/virgo.js` |
+| Libra | Balance with its weapons | `signs/libra.js` |
+| Scorpio | Scorpion | `signs/scorpio.js` |
+| Sagittarius | Winged centaur archer | `signs/sagittarius.js` |
+| Capricorn | Goat | `signs/capricorn.js` |
+| Aquarius | Water bearer | `signs/aquarius.js` |
+| Pisces | Two fish | `signs/pisces.js` |
+
+## Look at the statues
+
+```bash
+./serve.sh
+```
+
+This opens the gallery at `http://localhost:8766/index.html`. Click a card to turn a statue with the mouse. The pages need http, so they do not work from `file://`.
+
+- `view.html?sign=leo` shows one statue.
+- `showcase.html?sign=leo&live` plays the film in the browser with its music (after you build it).
+
+## Build the films
+
+```bash
+./build.sh            # all twelve
+./build.sh leo virgo  # only these
+```
+
+For each sign the script writes `out/<sign>.wav` (the score), `out/<sign>.mp4` (1080x1920, 30 fps, 24 s) and `out/<sign>.jpg` (the poster). Then it writes `out/twelve.jpg`.
+
+You need `ffmpeg`, Google Chrome, and Python 3 with `numpy`, `scipy`, `pillow` and `playwright`.
+
+The films are not in git because they are large. They are attached to the GitHub release.
+
+## How it works
+
+```
+signs/<sign>.js    the statue: formulas only
+lib/sculpt.js      the kit: lathe, taper, feather, shell, swirl, three golds
+lib/showcase.js    the film: camera, light and bloom on one beat clock
+tools/music.py     the score: sine, saw and noise, no samples
+tools/capture.py   steps the page frame by frame and pipes it to ffmpeg
+```
+
+- **One kit.** Limbs and armour are profiles turned on a lathe. Horns, tails and claws are tubes that taper along a curve. A feather is a blade that is bent along its length and cupped across it.
+- **One clock.** The film runs at 120 bpm for 48 beats. The camera and the drums read the same beat number, so each cut lands on a hit. The lights pulse on the beat.
+- **One key for each sign.** The score is the same piece, moved to a different key for each of the twelve signs.
+- **Exact frames.** `capture.py` asks the page for the frame at time `t`, takes a screenshot, and repeats 720 times. The result does not depend on the speed of the computer.
+
+## Add or change a statue
+
+Each sign file builds into `fig` and exports `meta`:
+
+- `C` and `R`: the centre of the statue and the camera distance for a full shot.
+- `focus`: the close-up points. The standard 22-shot cut is built from them.
+- `shots`: an optional hand-made shot list (Sagittarius has one).
+- `glyph`: the sign, drawn as strokes on the plinth.
+- `animate(t, { spread, pulse, beat })`: an optional small motion on the beat.
+
+To check a sculpt from 8 sides: `python3 tools/capture.py turn leo shots/leo-turn.jpg`.
+
+## Credits
+
+Fan work. Saint Seiya and the gold cloths belong to Masami Kurumada. This project is not official and is not for sale. No mesh from any statue or model kit is used.
