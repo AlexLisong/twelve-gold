@@ -10,7 +10,7 @@ There are no mesh files, no textures and no Blender. Each statue is a set of for
 |---|---|---|
 | Aries | Ram | `signs/aries.js` |
 | Taurus | Bull | `signs/taurus.js` |
-| Gemini | Figure with two faces and four arms | `signs/gemini.js` |
+| Gemini | Bust with two faces and four raised arms | `signs/gemini.js` |
 | Cancer | Crab | `signs/cancer.js` |
 | Leo | Lion | `signs/leo.js` |
 | Virgo | Kneeling winged maiden | `signs/virgo.js` |
