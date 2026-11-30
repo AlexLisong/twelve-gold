@@ -32,13 +32,14 @@ function face(par, yaw, angry) {
 }
 function torso(par, pos, rot) {
   const T = group(par, pos, rot); blob(T, DEEP, [0, 0.1, 0], [0.74, 0.62, 1.12]);
-  lathe(T, GOLD, [0, 0.3, 0], [0, 1.7, 0], [[0, 0.96], [0.25, 0.82], [0.6, 0.66], [1, 0.7]], [0.8, 1.08]);
-  for (let k = 0; k < 3; k++) hoop(T, k % 2 ? GOLD : PALE, 0.7 + (k === 0 ? 0.06 : 0) + k * 0.0, 0.065, 0.78 + k * 0.28, 0.82, 1.1);
-  lathe(T, GOLD, [0, 1.6, 0], [0, 3.3, 0], [[0, 0.62], [0.25, 0.86], [0.6, 1.06], [0.85, 0.86], [1, 0.4]], [0.76, 1.16]);
-  for (const s of [-1, 1]) { ball(T, GOLD, 0.52, [0.4, 2.72, s * 0.5], [0.72, 0.84, 0.96]); taper(T, PALE, [[0.72, 2.2, s * 0.06], [0.66, 2.3, s * 0.55], [0.4, 2.42, s * 0.98]], 0.045, { seg: 12, rad: 6 }); swirl(T, [0.74, 2.76, s * 0.47], [0, 0, 1], [0, 1, 0], 0.22, 1.4, s);
-    taper(T, PALE, [[-0.7, 3.0, s * 0.5], [-0.84, 2.3, s * 0.62], [-0.66, 1.5, s * 0.4]], 0.05, { seg: 12, rad: 6 }); }
-  plate(T, DEEP, [[0, -0.42], [0.22, 0], [0, 0.42], [-0.22, 0]], 0.08, [0.8, 2.7, 0], [0, Math.PI / 2, 0]); ball(T, PALE, 0.1, [0.88, 2.7, 0]);
-  taper(T, PALE, [[-0.68, 0.5, 0], [-0.86, 1.6, 0], [-0.84, 2.6, 0], [-0.5, 3.3, 0]], (u) => 0.07 + 0.04 * Math.sin(u * 12.6) ** 2, { seg: 30, rad: 8 });
+  lathe(T, GOLD, [0, 0.3, 0], [0, 1.7, 0], [[0, 0.96], [0.25, 0.82], [0.6, 0.66], [1, 0.7]], [0.92, 1.08]);
+  for (let k = 0; k < 3; k++) hoop(T, k % 2 ? GOLD : PALE, 0.7 + (k === 0 ? 0.06 : 0) + k * 0.0, 0.065, 0.78 + k * 0.28, 0.94, 1.1);
+  lathe(T, GOLD, [0, 1.6, 0], [0, 3.3, 0], [[0, 0.62], [0.25, 0.86], [0.6, 1.06], [0.85, 0.86], [1, 0.4]], [0.96, 1.2]);
+  for (const s of [-1, 1]) { ball(T, GOLD, 0.56, [0.56, 2.72, s * 0.52], [0.72, 0.84, 0.96]); taper(T, PALE, [[0.92, 2.2, s * 0.06], [0.86, 2.3, s * 0.55], [0.5, 2.42, s * 1.02]], 0.045, { seg: 12, rad: 6 }); swirl(T, [0.94, 2.76, s * 0.49], [0, 0, 1], [0, 1, 0], 0.22, 1.4, s);
+    taper(T, PALE, [[-0.86, 3.0, s * 0.5], [-1.02, 2.3, s * 0.62], [-0.8, 1.5, s * 0.4]], 0.05, { seg: 12, rad: 6 }); }
+  plate(T, DEEP, [[0, -0.42], [0.22, 0], [0, 0.42], [-0.22, 0]], 0.08, [0.99, 2.7, 0], [0, Math.PI / 2, 0]); ball(T, PALE, 0.11, [1.08, 2.7, 0]);
+  for (const s of [-1, 1]) for (let k = 0; k < 3; k++) taper(T, PALE, [[0.9 - k * 0.03, 1.72 - k * 0.3, s * 0.08], [0.84 - k * 0.03, 1.8 - k * 0.3, s * 0.45], [0.6, 1.95 - k * 0.3, s * 0.78]], 0.04, { seg: 10, rad: 6 });
+  taper(T, PALE, [[-0.8, 0.5, 0], [-1.02, 1.6, 0], [-1.0, 2.6, 0], [-0.55, 3.3, 0]], (u) => 0.07 + 0.04 * Math.sin(u * 12.6) ** 2, { seg: 30, rad: 8 });
   lathe(T, DEEP, [0, 3.2, 0], [0, 3.78, 0], [[0, 0.52], [0.4, 0.36], [1, 0.32]]); hoop(T, PALE, 0.5, 0.06, 3.26, 1, 1);
   return T;
 }
@@ -53,30 +54,38 @@ for (const s of [-1, 1]) {
   seg(fig, knee, ank, [[0, 0.42], [0.12, 0.56], [0.4, 0.5], [0.8, 0.33], [1, 0.36]], [[0.12, 0.575], [0.55, 0.44], [0.93, 0.36]]);
   taper(fig, PALE, [[0.72, 3.0, s * 0.86], [0.63, 2.0, s * 0.88], [0.4, 0.95, s * 0.9]], (u) => 0.07 - 0.03 * u, { seg: 12, rad: 6 });
   for (let k = 0; k < 3; k++) rise(fig, k === 1 ? PALE : GOLD, 1.5 - k * 0.3, 0.2, [-0.34, 1.05 + k * 0.5, s * (0.9 + 0.38)], s > 0 ? 0.5 : Math.PI - 0.5, 0.5, { bend: 0.2, blunt: 0.45 });
-  blob(fig, GOLD, [0.62, 0.36, s * 0.92], [1.0, 0.36, 0.5]); blob(fig, DEEP, [-0.12, 0.42, s * 0.9], [0.5, 0.42, 0.46]);
-  cop(fig, PALE, 0.52, [0.98, 0.26, s * 0.92], Math.PI / 2, 0.5, { phi: 2.6, theta: 1.2, scale: [1, 0.8, 1], trim: GOLD }); hoop(fig, PALE, 0.38, 0.055, 0.8, 1, 1).position.set(0, 0.8, s * 0.9);
+  lathe(fig, GOLD, [-0.5, 0.36, s * 0.9], [1.75, 0.2, s * 0.9], [[0, 0.2], [0.12, 0.42], [0.4, 0.46], [0.7, 0.34], [1, 0.02]], [0.78, 1]); lathe(fig, DEEP, [0, 0.95, s * 0.9], [0, 0.3, s * 0.9], [[0, 0.36], [0.5, 0.44], [1, 0.5]]);
+  taper(fig, PALE, [[0.2, 0.72, s * 0.9], [0.9, 0.62, s * 0.9], [1.7, 0.28, s * 0.9]], (u) => 0.06 * (1 - u * 0.7), { seg: 10, rad: 6 }); cop(fig, PALE, 0.5, [0.55, 0.3, s * 0.9], Math.PI / 2, 0.35, { phi: 2.6, theta: 1.15, scale: [1, 0.85, 1.25], trim: GOLD });
+  taper(fig, PALE, [[-0.4, 0.5, s * 0.9], [-0.85, 0.75, s * 0.9], [-1.15, 1.25, s * 0.9]], (u) => 0.13 * (1 - u) + 0.012, { seg: 10, rad: 8 }); hoop(fig, PALE, 0.4, 0.055, 0.92, 1, 1).position.set(0, 0.92, s * 0.9);
 }
 // ================= belt and tassets =================
 blob(fig, DEEP, [0, 6.45, 0], [0.76, 0.66, 1.2]); hoop(fig, PALE, 0.98, 0.13, 6.98, 0.84, 1.14);
 for (const q of [1, -1]) { const g = group(fig, [q * 0.84, 6.95, 0], [0, q * Math.PI / 2, 0]), tl = group(g, [0, 0, 0], [0.14, 0, 0]);
   plate(tl, GOLD, [[0, -2.25], [0.4, -1.45], [0.52, 0], [-0.52, 0], [-0.4, -1.45]], 0.12, [0, 0, 0]); plate(tl, DEEP, [[0, -1.75], [0.2, -1.15], [0.24, -0.35], [0, -0.15], [-0.24, -0.35], [-0.2, -1.15]], 0.06, [0, 0, 0.09]); ball(tl, PALE, 0.13, [0, -0.72, 0.17]);
   taper(tl, PALE, [[0.52, 0, 0.08], [0.4, -1.45, 0.08], [0, -2.25, 0.08], [-0.4, -1.45, 0.08], [-0.52, 0, 0.08]], 0.05, { seg: 40, rad: 6 }); }
-for (const a of [0.75, 1.5708, 2.4]) for (const s of [-1, 1]) hang(fig, a === 1.5708 ? GOLD : DEEP, a === 1.5708 ? 2.2 : 1.7, 0.46, [Math.cos(a) * 0.86, 6.95, s * Math.sin(a) * 1.17], Math.PI / 2 - s * a, 0.2, { blunt: 0.4, cup: 0.35 });
+for (let k = 0; k < 14; k++) { const a = (k + 0.5) / 14 * 6.283, front = Math.abs(Math.sin(a)) < 0.35; hang(fig, k % 2 ? GOLD : DEEP, front ? 2.0 : 3.1 - 0.35 * Math.abs(Math.cos(a)), 0.5, [Math.cos(a) * 0.9, 6.95, Math.sin(a) * 1.2], Math.PI / 2 - a, 0.27, { blunt: 0.4, cup: 0.35 }); }
+for (let k = 0; k < 14; k++) { const a = k / 14 * 6.283; if (Math.abs(Math.sin(a)) > 0.3) hang(fig, PALE, 1.45, 0.4, [Math.cos(a) * 0.95, 7.0, Math.sin(a) * 1.26], Math.PI / 2 - a, 0.36, { blunt: 0.45, cup: 0.35 }); }
 
 // ================= the body =================
 const T = torso(fig, [0, 6.4, 0]);
-hang(T, DEEP, 2.9, 0.75, [-0.84, 2.9, 0], -Math.PI / 2, 0.06, { blunt: 0.35, cup: 0.3 });
+hang(T, DEEP, 2.9, 0.75, [-1.0, 2.9, 0], -Math.PI / 2, 0.06, { blunt: 0.35, cup: 0.3 });
 for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { cop(T, k === 1 ? DEEP : GOLD, 0.6 + k * 0.1, [0, 3.0 - k * 0.14, s * (1.32 + k * 0.12)], s > 0 ? 0 : Math.PI, 0.72 + k * 0.2, { phi: 3.0, theta: 1.05 + k * 0.08, scale: [1.12, 0.8, 1] });
-  if (!k) { for (let j = 0; j < 3; j++) rise(T, j === 1 ? PALE : GOLD, 1.25 - Math.abs(j - 1) * 0.3, 0.18, [(j - 1) * 0.34, 3.45, s * 1.42], s > 0 ? 0 : Math.PI, 0.55, { bend: 0.16, blunt: 0.45 }); } }
+  if (!k) { for (let j = 0; j < 3; j++) rise(T, j === 1 ? PALE : GOLD, 2.1 - Math.abs(j - 1) * 0.55, 0.27, [(j - 1) * 0.4, 3.4, s * 1.42], s > 0 ? 0 : Math.PI, 0.62, { bend: 0.2, blunt: 0.45 }); } }
 
 // ================= four arms: the upper pair raised with open palms, the lower pair held out and down =================
-const arms = [];
+const arms = [], orbs = [];
 for (const s of [-1, 1]) {
-  const u = group(fig, [0, 9.55, s * 1.62]); arm(u, [0.15, 0.3, s * 1.55], [0.5, 2.15, s * 2.15], [1, 0, 0]); arms.push([u, s, 1]);
-  const l = group(fig, [0.05, 8.75, s * 1.3]); arm(l, [0.35, -1.25, s * 1.5], [1.05, -2.75, s * 2.1], [0, 0, s]); arms.push([l, s, -1]);
+  const u = group(fig, [0, 9.55, s * 1.62]); arm(u, [0.25, 0.75, s * 1.75], [1.15, 2.55, s * 1.55], [0, 0, s]); arms.push([u, s, 1]);
+  const l = group(fig, [0.15, 8.75, s * 1.3]); arm(l, [0.55, -1.45, s * 1.35], [2.1, -1.75, s * 0.95], [0, 0, s]); arms.push([l, s, -1]);
+  const o = group(l, [2.75, -1.2, s * 0.95]); ball(o, PALE, 0.42, [0, 0, 0]); for (const [rx, rz] of [[1.2, 0], [0.4, 0.9]]) { const r = shadow(new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.03, 6, 40), GOLD)); r.rotation.set(rx, 0, rz); o.add(r); } orbs.push(o);
 }
+// ================= the aureole: a sun ring behind the shoulders, with rays that turn slowly =================
+const halo = group(fig, [-1.25, 9.7, 0]);
+for (const [R, r, m] of [[3.35, 0.1, PALE], [3.0, 0.05, GOLD]]) { const t = shadow(new THREE.Mesh(new THREE.TorusGeometry(R, r, 10, 96), m)); t.rotation.y = Math.PI / 2; halo.add(t); }
+for (let k = 0; k < 28; k++) { const a = (k / 28) * 6.283, L = k % 2 ? 0.55 : 1.05; taper(halo, k % 2 ? GOLD : PALE, [[0, Math.sin(a) * 3.4, Math.cos(a) * 3.4], [0, Math.sin(a) * (3.4 + L), Math.cos(a) * (3.4 + L)]], (u) => 0.11 * (1 - u) + 0.01, { seg: 5, rad: 8, caps: false }); ball(halo, k % 2 ? PALE : GOLD, 0.075, [0, Math.sin(a) * 3.17, Math.cos(a) * 3.17]); }
+for (const s of [-1, 1]) taper(fig, GOLD, [[-0.85, 9.2, s * 0.6], [-1.15, 9.5, s * 1.6], [-1.25, 9.7, s * 3.0]], 0.07, { seg: 10, rad: 6 });
 // ================= the helm: two faces, one calm, one stern, under one crest =================
-const head = group(fig, [0, 10.95, 0]); head.scale.setScalar(1.28);
+const head = group(fig, [0, 11.12, 0]); head.scale.setScalar(1.5);
 blob(head, GOLD, [0, 0, 0], [0.5, 0.56, 0.5]); face(head, 0, false); face(head, Math.PI, true);
 { const arch = shadow(new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.13, 10, 40), DEEP)); arch.scale.set(1, 1.06, 2.3); head.add(arch);
   for (const z of [-0.3, 0.3]) { const r = shadow(new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.045, 8, 40), PALE)); r.scale.set(1, 1.06, 1); r.position.z = z; head.add(r); } }
@@ -87,11 +96,11 @@ for (const s of [-1, 1]) { taper(head, GOLD, [[0, 0.42, s * 0.32], [0, 0.8, s * 
   taper(head, PALE, [[0.3, 0.3, s * 0.36], [0.5, 0.6, s * 0.7], [0.55, 1.1, s * 0.78]], (u) => 0.1 * (1 - u) + 0.012, { seg: 12, rad: 8 }); taper(head, PALE, [[-0.3, 0.3, s * 0.36], [-0.5, 0.6, s * 0.7], [-0.55, 1.1, s * 0.78]], (u) => 0.1 * (1 - u) + 0.012, { seg: 12, rad: 8 }); }
 
 export const meta = {
-  en: 'GEMINI', zh: '双子座黄金圣衣', jp: '双子座の黄金聖衣 · ジェミニ', C: [0.1, 8.6, 0], R: 28.5, base: [0.2, 6.2, 9.8],
+  en: 'GEMINI', zh: '双子座黄金圣衣', jp: '双子座の黄金聖衣 · ジェミニ', C: [0.1, 9.6, 0], R: 34, base: [0.1, 6.6, 10.4],
   glyph: [[[-0.5, 0.58], [0, 0.42], [0.5, 0.58]], [[-0.5, -0.58], [0, -0.42], [0.5, -0.58]], [[-0.22, 0.45], [-0.22, -0.45]], [[0.22, 0.45], [0.22, -0.45]]],
   focus: [
-    { T: [0, 10.95, 0.2], a: 22, r: 6.5 }, { T: [0.4, 9.1, 0], a: 98, r: 8.5 }, { T: [0, 10.95, -0.2], a: 158, r: 6.5 },
-    { T: [0.4, 11.4, 3.5], a: 58, r: 7.5 }, { T: [0.4, 3.3, 0], a: 78, r: 8.5, h: 0.7 }, { T: [0.9, 6.2, -3.2], a: 128, r: 7.5, h: 0.8 }, { T: [0, 11.5, 0], a: 96, r: 7.5, h: 0.6 },
+    { T: [0, 11.3, -0.3], a: 152, r: 8 }, { T: [0.6, 9.3, 0], a: 104, r: 11.5 }, { T: [0, 11.3, 0.3], a: 28, r: 8 },
+    { T: [2.2, 7.9, -1.0], a: 128, r: 10, h: 1.2 }, { T: [0.5, 2.2, 0], a: 72, r: 9, h: 0.7 }, { T: [1.0, 12.0, 1.6], a: 62, r: 7 }, { T: [0.3, 5.6, 0], a: 112, r: 11.5, h: 0.5 }, { T: [-0.6, 12.6, 0], a: 96, r: 9.5, h: 0.4 },
   ],
-  animate: (t, { pulse }) => { for (const [g, s, q] of arms) g.rotation.x = -s * q * (0.03 * Math.sin(t * 1.1) + 0.05 * pulse); },
+  animate: (t, { pulse }) => { for (const [g, s, q] of arms) g.rotation.x = -s * q * (0.025 * Math.sin(t * 1.1) + 0.04 * pulse); halo.rotation.x = t * 0.12; for (const o of orbs) { o.rotation.y = t * 1.4; o.scale.setScalar(1 + 0.12 * pulse); } },
 };
